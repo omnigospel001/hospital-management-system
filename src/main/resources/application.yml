@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: hospital.management.system
+  datasource:
+    url: jdbc:sqlserver://desktop-688c0fc:1433;DatabaseName=hospital_db;SelectMethod=cursor;encrypt=true;trustServerCertificate=true;
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:password}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+        format_sql: true
+    database: sqlserver
+
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+  cache:
+    type: redis
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org:
+      springframework:
+        security: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
